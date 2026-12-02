@@ -17,7 +17,7 @@
   "privacyText": "Le chiffrement de bout en bout, le partage anonyme et l'expiration automatique protègent vos données.",
   "clientEncryption": "Chiffrement côté client",
   "expiryControls": "Contrôle de l'expiration",
-  "readWhitepaper": "Lire le livre blanc",
+  "readWhitepaper": "Lire la documentation technique",
   "viewGithub": "Voir sur GitHub",
   "autoDeletion": "Suppression automatique",
   "autoDeletionText": "Les liens expirent après la durée ou la limite de téléchargements choisie.",
