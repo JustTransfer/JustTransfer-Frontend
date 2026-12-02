@@ -1,0 +1,17 @@
+{
+  "aboutTitle": "JustTransfer",
+  "aboutText": "JustTransfer es un servicio de transferencia de archivos seguro y de código abierto, diseñado para archivos grandes. Usamos cifrado de extremo a extremo para que tus archivos estén protegidos en todo momento.",
+  "resourcesTitle": "Recursos",
+  "github": "GitHub",
+  "whitepaper": "Documentación técnica",
+  "legalTitle": "Aviso legal",
+  "termsOfService": "Condiciones de uso",
+  "privacyPolicy": "Política de privacidad",
+  "contactTitle": "Contacto",
+  "analyticsNoticePrefix": "Usamos",
+  "analyticsToolName": "Umami",
+  "analyticsNoticeSuffix": ", una herramienta de analítica respetuosa con la privacidad y sin cookies que anonimiza los datos de los visitantes. No vendemos ni compartimos nada. Consulta nuestra",
+  "analyticsNoticeEnd": "para más detalles.",
+  "betaNotice": "JustTransfer está actualmente en fase beta: es posible que encuentres algún error. Gracias por ayudarnos a probarlo.",
+  "versionInfo": "Frontend {{frontend}} · Backend {{backend}}"
+}

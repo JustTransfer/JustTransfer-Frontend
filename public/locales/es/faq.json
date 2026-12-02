@@ -1,0 +1,16 @@
+{
+  "title": "Preguntas frecuentes",
+  "subtitle": "Todo lo que necesitas saber sobre el envío de archivos con JustTransfer.",
+  "q1": "¿Necesito una cuenta para enviar un archivo?",
+  "a1": "No. Las transferencias como invitado funcionan sin cuenta: solo tienes que subir tu archivo, establecer una contraseña y compartir el enlace. Crear una cuenta gratuita desbloquea funciones adicionales, como gestionar las transferencias después del envío, enviar correos directamente a los destinatarios y límites más altos con un plan Premium.",
+  "q2": "¿Cómo se cifran mis datos?",
+  "a2": "Los archivos y sus nombres se cifran en tu dispositivo antes de salir de él, con una contraseña que tú eliges. Como el cifrado se realiza en el lado del cliente, JustTransfer nunca tiene acceso a tus archivos sin cifrar: no podríamos leerlos aunque nos lo pidieran.",
+  "q3": "¿Dónde está JustTransfer y dónde se almacenan mis datos?",
+  "a3": "JustTransfer tiene su sede en Suiza y tus archivos se almacenan exclusivamente en infraestructura suiza, sujeta a la legislación suiza de protección de datos. La única excepción es la información de facturación de las suscripciones Premium, que gestiona nuestro procesador de pagos, Stripe. Encontrarás todos los detalles en nuestra Política de privacidad.",
+  "q4": "¿Qué ocurre si cancelo mi plan Premium?",
+  "a4": "Conservas el acceso Premium completo hasta el final del período de facturación en curso; después, tu cuenta vuelve automáticamente al plan gratuito.",
+  "q5": "¿Qué ocurre con mis archivos cuando caducan?",
+  "a5": "Los archivos se eliminan automáticamente y de forma permanente en cuanto alcanzan su fecha de caducidad o su límite de descargas, lo que ocurra primero. No es posible recuperarlos después, así que guarda tu propia copia de seguridad de todo lo importante.",
+  "q6": "¿JustTransfer es de código abierto?",
+  "a6": "Sí. Todo el código fuente es público en GitHub, por lo que cualquiera puede inspeccionarlo, auditarlo o contribuir a él. Y si prefieres tener tu propia instancia, puedes alojarla tú mismo y controlar tu propia infraestructura y tus límites."
+}
