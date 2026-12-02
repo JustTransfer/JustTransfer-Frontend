@@ -12,6 +12,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
 import Switch from "@mui/material/Switch";
+import Collapse from "@mui/material/Collapse";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import LinkIcon from "@mui/icons-material/Link";
 import KeyIcon from "@mui/icons-material/Key";
@@ -30,7 +31,7 @@ type Props = {
     open: boolean;
     onClose: () => void;
     transferId: string;
-    password?: string;
+    password: string;
     title?: string;
     filename?: string;
     baseUrl?: string;
@@ -152,7 +153,7 @@ export default function TransferQrDialog({
                     />
 
                     {password && (
-                        <>
+                        <Box sx={{ width: "100%" }}>
                             <FormControlLabel
                                 sx={{
                                     width: "100%",
@@ -178,33 +179,37 @@ export default function TransferQrDialog({
                                 }
                             />
 
-                            <TextField
-                                fullWidth
-                                label={t("auth:password")}
-                                type={showPassword ? "text" : "password"}
-                                value={password}
-                                slotProps={{
-                                    input: {
-                                        readOnly: true,
-                                        startAdornment: (
-                                            <InputAdornment position="start">
-                                                <KeyIcon />
-                                            </InputAdornment>
-                                        ),
-                                        endAdornment: (
-                                            <InputAdornment position="end">
-                                                <IconButton onClick={() => setShowPassword((p) => !p)} edge="end" size="small">
-                                                    {showPassword ? <VisibilityOffIcon fontSize="small" /> : <VisibilityIcon fontSize="small" />}
-                                                </IconButton>
-                                                <IconButton onClick={handleCopyPassword} edge="end" size="small">
-                                                    <ContentCopyIcon fontSize="small" />
-                                                </IconButton>
-                                            </InputAdornment>
-                                        ),
-                                    }
-                                }}
-                            />
-                        </>
+                            <Collapse in={!includePasswordInLink} timeout={250}>
+                                <Box sx={{ pt: 3 }}>
+                                    <TextField
+                                        fullWidth
+                                        label={t("auth:password")}
+                                        type={showPassword ? "text" : "password"}
+                                        value={password}
+                                        slotProps={{
+                                            input: {
+                                                readOnly: true,
+                                                startAdornment: (
+                                                    <InputAdornment position="start">
+                                                        <KeyIcon />
+                                                    </InputAdornment>
+                                                ),
+                                                endAdornment: (
+                                                    <InputAdornment position="end">
+                                                        <IconButton onClick={() => setShowPassword((p) => !p)} edge="end" size="small">
+                                                            {showPassword ? <VisibilityOffIcon fontSize="small" /> : <VisibilityIcon fontSize="small" />}
+                                                        </IconButton>
+                                                        <IconButton onClick={handleCopyPassword} edge="end" size="small">
+                                                            <ContentCopyIcon fontSize="small" />
+                                                        </IconButton>
+                                                    </InputAdornment>
+                                                ),
+                                            }
+                                        }}
+                                    />
+                                </Box>
+                            </Collapse>
+                        </Box>
                     )}
                 </Stack>
             </DialogContent>
