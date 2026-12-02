@@ -1,0 +1,16 @@
+{
+  "title": "Perguntas frequentes",
+  "subtitle": "Tudo o que precisa de saber sobre o envio de ficheiros com o JustTransfer.",
+  "q1": "Preciso de uma conta para enviar um ficheiro?",
+  "a1": "Não. As transferências como convidado funcionam sem conta: basta carregar o ficheiro, definir uma palavra-passe e partilhar a ligação. Criar uma conta gratuita desbloqueia funcionalidades adicionais, como gerir as transferências após o envio, enviar e-mails diretamente aos destinatários e limites mais elevados com um plano Premium.",
+  "q2": "Como são encriptados os meus dados?",
+  "a2": "Os ficheiros e os respetivos nomes são encriptados no seu dispositivo antes de saírem dele, com uma palavra-passe escolhida por si. Como a encriptação é feita do lado do cliente, o JustTransfer nunca tem acesso aos seus ficheiros não encriptados: não os conseguiríamos ler mesmo que nos fosse pedido.",
+  "q3": "Onde está sediado o JustTransfer e onde são armazenados os meus dados?",
+  "a3": "O JustTransfer está sediado na Suíça e os seus ficheiros são armazenados exclusivamente em infraestrutura suíça, ao abrigo da legislação suíça de proteção de dados. A única exceção são as informações de faturação das subscrições Premium, tratadas pelo nosso processador de pagamentos, a Stripe. Todos os detalhes constam da nossa Política de Privacidade.",
+  "q4": "O que acontece se cancelar o meu plano Premium?",
+  "a4": "Mantém o acesso Premium completo até ao fim do período de faturação em curso; depois, a sua conta volta automaticamente ao plano gratuito.",
+  "q5": "O que acontece aos meus ficheiros quando expiram?",
+  "a5": "Os ficheiros são eliminados automática e permanentemente assim que atingem a data de expiração ou o limite de downloads, o que ocorrer primeiro. Não é possível recuperá-los depois, por isso guarde a sua própria cópia de segurança de tudo o que for importante.",
+  "q6": "O JustTransfer é de código aberto?",
+  "a6": "Sim. Todo o código-fonte é público no GitHub, pelo que qualquer pessoa o pode inspecionar, auditar ou contribuir para ele. E se preferir ter a sua própria instância, pode alojá-la por conta própria e controlar a sua infraestrutura e os seus limites."
+}

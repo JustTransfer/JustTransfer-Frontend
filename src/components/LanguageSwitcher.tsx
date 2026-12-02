@@ -20,12 +20,14 @@ const languageLabels: Record<Lang, string> = {
     de: "Deutsch",
     it: "Italiano",
     es: "Español",
+    pt: "Português",
 };
 
 const betaLanguages: Partial<Record<Lang, boolean>> = {
     de: true,
     it: true,
     es: true,
+    pt: true,
 };
 
 export default function LanguageSwitcher() {

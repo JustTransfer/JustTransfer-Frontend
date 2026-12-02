@@ -3,7 +3,7 @@ import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import HttpBackend from "i18next-http-backend";
 
-export const supportedLanguages = ["en", "fr", "de", "it", "es"] as const;
+export const supportedLanguages = ["en", "fr", "de", "it", "es", "pt"] as const;
 
 export const namespaces = [
   "common",

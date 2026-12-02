@@ -1,0 +1,23 @@
+{
+  "title": "Como se compara o JustTransfer",
+  "subtitle": "Veja como nos comparamos com outros serviços populares de partilha de ficheiros.",
+  "compareWith": "Comparar com",
+  "feature": "Funcionalidade",
+  "encryption": "Encriptação ponto a ponto",
+  "noEmailToSend": "Enviar sem endereço de e-mail",
+  "openSource": "Código aberto",
+  "withoutApp": "Funciona sem aplicação",
+  "offline": "O destinatário não precisa de estar online",
+  "multiple": "Enviar a vários destinatários de uma só vez",
+  "no": "Não",
+  "yes": "Sim",
+  "mobile": "Apenas aplicações móveis",
+  "noLimit": "Sem limite",
+  "instant": "Apenas download instantâneo (P2P)",
+  "chooseDays": "Escolha entre 1 e {{value}} dias*",
+  "chooseDownloads": "Escolha entre 1 e {{value}} downloads*",
+  "chooseProviderDays": "Escolha entre 1 e {{value}} dias",
+  "chooseProviderDownloads": "Escolha entre 1 e 250 downloads",
+  "oneDownload": "1 download (P2P)",
+  "footnote": "Comparação baseada nas informações públicas de cada fornecedor em outubro de 2026. As funcionalidades e os limites podem mudar, por isso consulte o site de cada fornecedor para obter informações atualizadas."
+}
