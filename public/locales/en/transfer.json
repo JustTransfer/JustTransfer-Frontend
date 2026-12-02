@@ -88,6 +88,7 @@
   "downloads": "Downloads",
   "limitReached": "Limit reached",
   "downloadFile": "Download File",
+  "transferSpeed": "Transfer speed",
   "loginToSave": "Log in to save this transfer to your account",
   "saveToMyTransfers": "Save to My Transfers",
   "protectedTitle": "Protected Link Transfer",

@@ -9,7 +9,6 @@ import IconButton from "@mui/material/IconButton";
 import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
 import Switch from "@mui/material/Switch";
-import Tooltip from "@mui/material/Tooltip";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Chip from "@mui/material/Chip";
 import Divider from "@mui/material/Divider";
@@ -54,6 +53,7 @@ import PasswordStrength from "../components/passwordStrength";
 import LinearProgressWithLabel from "../components/LinearProgressWithLabel";
 import { useSpeedMeter } from "../handlers/useSpeedMeter";
 import { useTranslation } from "react-i18next";
+import InfoTooltip from "../components/InfoTooltip";
 
 
 export default function TransferDetails() {
@@ -508,22 +508,7 @@ export default function TransferDetails() {
                                                             <Typography variant="body2" sx={{ fontWeight: 600, color: "#2b0f1f" }}>
                                                                 {t("transfer:includePassword")}
                                                             </Typography>
-                                                            <Tooltip
-                                                                title={t("transfer:includePasswordHint")}
-                                                                arrow
-                                                                placement="top"
-                                                                enterTouchDelay={0}
-                                                                leaveTouchDelay={6000}
-                                                            >
-                                                                <IconButton
-                                                                    size="small"
-                                                                    aria-label={t("transfer:includePasswordHint")}
-                                                                    onClick={(e) => e.preventDefault()}
-                                                                    sx={{ p: 0.25, color: "text.secondary" }}
-                                                                >
-                                                                    <InfoOutlinedIcon sx={{ fontSize: 18 }} />
-                                                                </IconButton>
-                                                            </Tooltip>
+                                                            <InfoTooltip title={t("transfer:includePasswordHint")} iconSize={18} />
                                                         </Stack>
                                                     }
                                                 />

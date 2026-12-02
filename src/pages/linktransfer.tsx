@@ -8,7 +8,6 @@ import Paper from "@mui/material/Paper";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
 import Divider from "@mui/material/Divider";
-import Tooltip from "@mui/material/Tooltip";
 import InputAdornment from "@mui/material/InputAdornment";
 import IconButton from "@mui/material/IconButton";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -18,7 +17,6 @@ import DownloadIcon from '@mui/icons-material/Download';
 import SaveIcon from '@mui/icons-material/Save';
 import LockIcon from '@mui/icons-material/Lock';
 import DescriptionIcon from '@mui/icons-material/Description';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
 import { useNotification } from "../hooks/useNotificationContext";
 import { useTranslation } from "react-i18next";
@@ -27,6 +25,7 @@ import { getOneLinkMessageMetadata, getOneLinkMessage } from "../handlers/crypto
 import { addSavedTransfer } from "../handlers/crypto";
 import { formatSize, relativeExpire, formatCreated, genericDownloadFile, isUuid } from "../handlers/utils";
 import LinearProgressWithLabel from "../components/LinearProgressWithLabel";
+import InfoTooltip from "../components/InfoTooltip";
 import { useSpeedMeter } from "../handlers/useSpeedMeter";
 import { useAuth } from "../hooks/useAuth";
 
@@ -279,9 +278,7 @@ export default function LinkTransfer() {
                                             <Typography variant="body1" sx={{ color: '#6e5a69' }}>
                                                 {t("transfer:readyForDownload")}
                                             </Typography>
-                                            <Tooltip title={t("transfer:e2eeExplanation")}>
-                                                <InfoOutlinedIcon sx={{ fontSize: 16, color: "#6e5a69" }} />
-                                            </Tooltip>
+                                            <InfoTooltip title={t("transfer:e2eeExplanation")} color="#6e5a69" />
                                         </Box>
                                     </Box>
 
@@ -355,24 +352,27 @@ export default function LinkTransfer() {
 
                                             <Divider sx={{ my: 0.5 }} />
 
-                                            <Tooltip
-                                                title={exportKey ? "" : t("transfer:loginToSave")}
-                                                disableHoverListener={!!exportKey}
+                                            <Button
+                                                variant="outlined"
+                                                color="primary"
+                                                startIcon={<SaveIcon />}
+                                                disabled={!exportKey}
+                                                onClick={() => exportKey && saveTransferToAccount(id!, password, exportKey)}
+                                                aria-describedby={exportKey ? undefined : "save-transfer-helper"}
+                                                fullWidth
                                             >
-                                                <span>
-                                                    <Button
-                                                        variant="outlined"
-                                                        color="primary"
-                                                        startIcon={<SaveIcon />}
-                                                        disabled={!exportKey}
-                                                        onClick={() => exportKey && saveTransferToAccount(id!, password, exportKey)}
-
-                                                        fullWidth
-                                                    >
-                                                        {t("transfer:saveToMyTransfers")}
-                                                    </Button>
-                                                </span>
-                                            </Tooltip>
+                                                {t("transfer:saveToMyTransfers")}
+                                            </Button>
+                                            {!exportKey && (
+                                                <Typography
+                                                    id="save-transfer-helper"
+                                                    variant="caption"
+                                                    color="text.secondary"
+                                                    sx={{ display: "block", textAlign: "center", mt: 0.5 }}
+                                                >
+                                                    {t("transfer:loginToSave")}
+                                                </Typography>
+                                            )}
                                         </Box>
                                     }
                                 </Box>
@@ -401,15 +401,7 @@ export default function LinkTransfer() {
                                             <Typography variant="body1" sx={{ color: '#6e5a69' }}>
                                                 {t("transfer:protectedDescriptionIntro")}
                                             </Typography>
-                                            <Tooltip title={t("transfer:e2eeExplanation")}>
-                                                <IconButton
-                                                    size="small"
-                                                    aria-label={t("transfer:e2eeExplanation")}
-                                                    sx={{ p: 0.25, color: "#6e5a69" }}
-                                                >
-                                                    <InfoOutlinedIcon sx={{ fontSize: 16 }} />
-                                                </IconButton>
-                                            </Tooltip>
+                                            <InfoTooltip title={t("transfer:e2eeExplanation")} color="#6e5a69" />
                                         </Box>
                                         <Typography variant="body1" sx={{ color: '#6e5a69', mb: 1 }}>
                                             {t("transfer:protectedDescriptionDetails")}
