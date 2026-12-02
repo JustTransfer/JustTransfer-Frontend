@@ -42,6 +42,8 @@
   "continue": "Weiter",
   "transferLink": "Übertragungslink",
   "includePassword": "Passwort in den Link aufnehmen",
+  "includePasswordHint": "Nur aufnehmen, wenn Sie den Link sicher teilen (QR-Code, verschlüsselter Messenger). Andernfalls senden Sie das Passwort über einen anderen sicheren Kanal.",
+  "passwordChoiceHint": "Erzeugen Sie ein starkes Passwort auf Ihrem Gerät oder legen Sie selbst eines fest.",
   "close": "Schließen",
   "copyLink": "Link kopiert!",
   "copyPassword": "Passwort kopiert!",

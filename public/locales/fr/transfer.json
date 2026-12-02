@@ -42,6 +42,8 @@
   "continue": "Continuer",
   "transferLink": "Lien du transfert",
   "includePassword": "Inclure le mot de passe dans le lien",
+  "includePasswordHint": "Incluez-le uniquement si vous transmettez le lien de manière sécurisée (QR code, messagerie chiffrée). Sinon, envoyez le mot de passe par un autre canal sécurisé.",
+  "passwordChoiceHint": "Générez un mot de passe robuste sur votre appareil, ou définissez-en un vous-même.",
   "close": "Fermer",
   "copyLink": "Lien copié !",
   "copyPassword": "Mot de passe copié !",

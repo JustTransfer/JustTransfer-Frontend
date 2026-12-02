@@ -42,6 +42,8 @@
   "continue": "Continue",
   "transferLink": "Transfer link",
   "includePassword": "Include password in link",
+  "includePasswordHint": "Include it only if you share the link securely (QR code, encrypted messaging). Otherwise, send the password through a different secure channel.",
+  "passwordChoiceHint": "Generate a strong password on your device, or set one yourself.",
   "close": "Close",
   "copyLink": "Link copied to clipboard!",
   "copyPassword": "Password copied to clipboard!",

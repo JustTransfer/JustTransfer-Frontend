@@ -9,6 +9,7 @@ import IconButton from "@mui/material/IconButton";
 import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
 import Switch from "@mui/material/Switch";
+import Tooltip from "@mui/material/Tooltip";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Chip from "@mui/material/Chip";
 import Divider from "@mui/material/Divider";
@@ -25,6 +26,7 @@ import KeyIcon from "@mui/icons-material/Key";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import DownloadIcon from "@mui/icons-material/Download";
 import DeleteIcon from "@mui/icons-material/Delete";
 import SaveIcon from "@mui/icons-material/Save";
@@ -482,7 +484,7 @@ export default function TransferDetails() {
                                         />
 
                                         {message.password && (
-                                            <>
+                                            <Box sx={{ width: "100%" }}>
                                                 <FormControlLabel
                                                     sx={{
                                                         width: "100%",
@@ -502,39 +504,61 @@ export default function TransferDetails() {
                                                         />
                                                     }
                                                     label={
-                                                        <Typography variant="body2" sx={{ fontWeight: 600, color: "#2b0f1f" }}>
-                                                            {t("transfer:includePassword")}
-                                                        </Typography>
+                                                        <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+                                                            <Typography variant="body2" sx={{ fontWeight: 600, color: "#2b0f1f" }}>
+                                                                {t("transfer:includePassword")}
+                                                            </Typography>
+                                                            <Tooltip
+                                                                title={t("transfer:includePasswordHint")}
+                                                                arrow
+                                                                placement="top"
+                                                                enterTouchDelay={0}
+                                                                leaveTouchDelay={6000}
+                                                            >
+                                                                <IconButton
+                                                                    size="small"
+                                                                    aria-label={t("transfer:includePasswordHint")}
+                                                                    onClick={(e) => e.preventDefault()}
+                                                                    sx={{ p: 0.25, color: "text.secondary" }}
+                                                                >
+                                                                    <InfoOutlinedIcon sx={{ fontSize: 18 }} />
+                                                                </IconButton>
+                                                            </Tooltip>
+                                                        </Stack>
                                                     }
                                                 />
 
-                                                <TextField
-                                                    fullWidth
-                                                    label={t("auth:password")}
-                                                    type={showPassword ? "text" : "password"}
-                                                    value={message.password}
-                                                    slotProps={{
-                                                        input: {
-                                                            readOnly: true,
-                                                            startAdornment: (
-                                                                <InputAdornment position="start">
-                                                                    <KeyIcon />
-                                                                </InputAdornment>
-                                                            ),
-                                                            endAdornment: (
-                                                                <InputAdornment position="end">
-                                                                    <IconButton onClick={() => setShowPassword((p) => !p)} edge="end" size="small">
-                                                                        {showPassword ? <VisibilityOffIcon fontSize="small" /> : <VisibilityIcon fontSize="small" />}
-                                                                    </IconButton>
-                                                                    <IconButton onClick={handleCopyPassword} edge="end" size="small">
-                                                                        <ContentCopyIcon fontSize="small" />
-                                                                    </IconButton>
-                                                                </InputAdornment>
-                                                            ),
-                                                        }
-                                                    }}
-                                                />
-                                            </>
+                                                <Collapse in={!includePasswordInLink} timeout={250}>
+                                                    <Box sx={{ pt: 3 }}>
+                                                        <TextField
+                                                            fullWidth
+                                                            label={t("auth:password")}
+                                                            type={showPassword ? "text" : "password"}
+                                                            value={message.password}
+                                                            slotProps={{
+                                                                input: {
+                                                                    readOnly: true,
+                                                                    startAdornment: (
+                                                                        <InputAdornment position="start">
+                                                                            <KeyIcon />
+                                                                        </InputAdornment>
+                                                                    ),
+                                                                    endAdornment: (
+                                                                        <InputAdornment position="end">
+                                                                            <IconButton onClick={() => setShowPassword((p) => !p)} edge="end" size="small">
+                                                                                {showPassword ? <VisibilityOffIcon fontSize="small" /> : <VisibilityIcon fontSize="small" />}
+                                                                            </IconButton>
+                                                                            <IconButton onClick={handleCopyPassword} edge="end" size="small">
+                                                                                <ContentCopyIcon fontSize="small" />
+                                                                            </IconButton>
+                                                                        </InputAdornment>
+                                                                    ),
+                                                                }
+                                                            }}
+                                                        />
+                                                    </Box>
+                                                </Collapse>
+                                            </Box>
                                         )}
 
                                         {downloadProgress !== undefined ? (
@@ -679,6 +703,13 @@ export default function TransferDetails() {
                                                             </Box>
                                                         </ToggleButton>
                                                     </ToggleButtonGroup>
+
+                                                    <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1, px: 0.5 }}>
+                                                        <InfoOutlinedIcon sx={{ fontSize: 18, mt: "1px", color: "text.secondary" }} />
+                                                        <Typography variant="caption" sx={{ color: "text.secondary" }}>
+                                                            {t("transfer:passwordChoiceHint")}
+                                                        </Typography>
+                                                    </Box>
 
                                                     <Collapse in={isUsingManualPassword} unmountOnExit>
                                                         <Stack spacing={2}>

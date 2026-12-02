@@ -25,6 +25,7 @@ import Dialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
 import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 
 import { useNotification } from "../hooks/useNotificationContext";
 import { useLangPath } from "../hooks/useLangNavigate";
@@ -424,6 +425,13 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
                             </Box>
                         </ToggleButton>
                     </ToggleButtonGroup>
+
+                    <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1, px: 0.5 }}>
+                        <InfoOutlinedIcon sx={{ fontSize: 18, mt: "1px", color: "text.secondary" }} />
+                        <Typography variant="caption" sx={{ color: "text.secondary" }}>
+                            {t("transfer:passwordChoiceHint")}
+                        </Typography>
+                    </Box>
 
                     <Collapse in={isUsingPassword} unmountOnExit>
                         <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
