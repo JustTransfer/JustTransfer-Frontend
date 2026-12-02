@@ -1,0 +1,17 @@
+{
+  "aboutTitle": "JustTransfer",
+  "aboutText": "O JustTransfer é um serviço de transferência de ficheiros seguro e de código aberto, concebido para ficheiros grandes. Utilizamos encriptação ponto a ponto para garantir que os seus ficheiros estão sempre protegidos.",
+  "resourcesTitle": "Recursos",
+  "github": "GitHub",
+  "whitepaper": "Documentação técnica",
+  "legalTitle": "Informações legais",
+  "termsOfService": "Termos de Utilização",
+  "privacyPolicy": "Política de Privacidade",
+  "contactTitle": "Contacto",
+  "analyticsNoticePrefix": "Utilizamos o",
+  "analyticsToolName": "Umami",
+  "analyticsNoticeSuffix": ", uma ferramenta de análise respeitadora da privacidade e sem cookies que anonimiza os dados dos visitantes. Nada é vendido nem partilhado. Consulte a nossa",
+  "analyticsNoticeEnd": "para mais detalhes.",
+  "betaNotice": "O JustTransfer está atualmente em versão beta: podem ocorrer alguns erros. Obrigado por nos ajudar a testá-lo.",
+  "versionInfo": "Frontend {{frontend}} · Backend {{backend}}"
+}
