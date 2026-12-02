@@ -589,6 +589,7 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
                         <AcceptTermsService
                             accepted={acceptedTerms}
                             onChange={setAcceptedTerms}
+                            disabled={isSending}
                         />
                     ) : (
                         null

@@ -11,11 +11,13 @@ import { useLangPath } from "../hooks/useLangNavigate";
 interface AcceptTermsServiceProps {
     accepted: boolean;
     onChange: (accepted: boolean) => void;
+    disabled?: boolean;
 }
 
 export default function AcceptTermsService({
     accepted,
     onChange,
+    disabled = false,
 }: AcceptTermsServiceProps) {
 
     const { t } = useTranslation(["auth", "footer"]);
@@ -44,6 +46,7 @@ export default function AcceptTermsService({
                     id="accept-terms"
                     color="primary"
                     checked={accepted}
+                    disabled={disabled}
                     onChange={(e) => onChange(e.target.checked)}
                 />
             }
