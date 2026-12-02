@@ -44,12 +44,19 @@ export default function InfoTooltip({
                 placement={placement}
                 open={open}
                 onOpen={() => setOpen(true)}
-                onClose={() => setOpen(false)}
+                onClose={(e) => {
+                    // Ignore mouseleave/blur events if the last pointer was not a mouse,
+                    // to avoid closing the tooltip on touch devices when the user taps elsewhere.
+                    const type = (e as Event).type;
+                    if (lastPointerType.current !== "mouse" && (type === "mouseleave" || type === "blur")) return;
+                    setOpen(false);
+                }}
                 disableTouchListener
             >
                 <IconButton
                     size="small"
                     aria-label={ariaLabel ?? title}
+                    onPointerEnter={(e) => { lastPointerType.current = e.pointerType; }}
                     onPointerDown={(e) => { lastPointerType.current = e.pointerType; }}
                     onClick={handleClick}
                     sx={{ p: 0.25, color }}
