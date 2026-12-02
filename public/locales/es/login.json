@@ -1,0 +1,13 @@
+{
+  "title": "Iniciar sesión",
+  "subtitle": "Inicia sesión para acceder a tus transferencias cifradas.",
+  "emailLabel": "Correo electrónico",
+  "passwordLabel": "Contraseña",
+  "showPassword": "mostrar la contraseña",
+  "hidePassword": "ocultar la contraseña",
+  "submit": "Iniciar sesión",
+  "noAccount": "¿No tienes una cuenta?",
+  "createOne": "Crea una",
+  "forgotPassword": "¿Has olvidado tu contraseña?",
+  "resetIt": "Restablécela"
+}
