@@ -29,7 +29,7 @@ type PlanTileProps = {
     price: ReactNode;
     tagline: string;
     stats: Stat[];
-    // Label of the plan this one builds on ("Everything in X, plus:")
+    // Label of the plan this one builds on ("Everything in X, plus:"); none for the base plan
     inherits?: string;
     features: string[];
     highlighted?: boolean;
@@ -99,11 +99,9 @@ function PlanTile({ title, price, tagline, stats, inherits, features, highlighte
 
             {/* Only what this plan adds on top of the previous one */}
             <Box sx={{ pt: 2.5 }}>
-                {inherits && (
-                    <Typography variant="caption" component="p" sx={{ fontWeight: 600, color: "#9a7f8f", mb: 1 }}>
-                        {t("everythingIn", { plan: inherits })}
-                    </Typography>
-                )}
+                <Typography variant="caption" component="p" sx={{ fontWeight: 600, color: "#9a7f8f", mb: 1 }}>
+                    {inherits ? t("everythingIn", { plan: inherits }) : t("baseFeatures")}
+                </Typography>
                 <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "flex", flexDirection: "column", gap: 0.75 }}>
                     {features.map((feature) => (
                         <Typography key={feature} component="li" variant="body2" sx={{ display: "flex", gap: 1, alignItems: "flex-start" }}>
@@ -236,10 +234,15 @@ export default function Pricing({ isLoggedIn, currentPlan, currentPeriodEnd, onS
                 {/* Link transfer */}
                 <PlanTile
                     title={t("linkTransfer")}
-                    price={priceText(t("free"))}
+                    price={
+                        <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", columnGap: 1.5 }}>
+                            {priceText(t("free"))}
+                            <Chip label={t("noSignUp")} size="small" sx={{ ...chipSx, alignSelf: "center" }} />
+                        </Box>
+                    }
                     tagline={t("linkTagline")}
                     stats={linkStats(config?.max_file_size_link, config?.max_lifetime_link, config?.max_downloads_link)}
-                    features={[t("encryption"), t("noSignUp")]}
+                    features={[t("encryption"), t("flexibleLimits")]}
                     action={!isLoggedIn && (
                         <Button variant="outlined" fullWidth onClick={() => navigate("/register")}>
                             {t("getStarted")}
