@@ -23,34 +23,7 @@
   "autoDeletionText": "As ligações expiram após a duração ou o limite de downloads que escolher.",
   "openSource": "Código aberto",
   "openSourceText": "O nosso código é público e auditável.",
-  "guestTitle": "Envie como convidado ou desbloqueie mais com uma conta",
-  "guestSubtitle": "Cada transferência é uma ligação segura. Uma conta apenas lhe dá mais controlo sobre ela.",
-  "guestTransfer": "Transferência como convidado",
-  "accountTransfer": "Transferência com conta",
-  "noAccount": "Sem conta",
-  "account": "Conta",
-  "included": "Incluído",
-  "bestFor": "Ideal para",
   "guestText": "Carregue um ficheiro, defina uma palavra-passe e obtenha uma ligação para partilhar em segundos.",
-  "guestFeatures": [
-    "Encriptação ponto a ponto com palavra-passe",
-    "Expiração e limites de download flexíveis",
-    "Totalmente anónimo, sem registo"
-  ],
-  "guestBest": ["Partilhas rápidas e pontuais", "Remetentes anónimos"],
-  "accountText": "Tudo o que inclui uma transferência como convidado, mais controlo total depois do envio.",
-  "accountFeatures": [
-    "Notificar um destinatário por e-mail",
-    "Ver ou alterar a palavra-passe a qualquer momento",
-    "Alterar o limite de downloads e a expiração",
-    "Eliminar uma transferência antecipadamente"
-  ],
-  "accountBest": [
-    "Partilhas recorrentes ou geridas",
-    "Envios a destinatários conhecidos"
-  ],
-  "startTransfer": "Iniciar uma transferência",
-  "createFreeAccount": "Criar uma conta gratuita",
   "ctaTitle": "Pronto para transferir?",
   "ctaText": "Envie uma ligação segura em segundos e crie uma conta para gerir as suas transferências e notificar os destinatários por e-mail.",
   "getStarted": "Começar",

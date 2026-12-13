@@ -23,34 +23,7 @@
   "autoDeletionText": "Les liens expirent après la durée ou la limite de téléchargements choisie.",
   "openSource": "Open source",
   "openSourceText": "Notre code est public et vérifiable.",
-  "guestTitle": "Envoyez en tant qu'invité ou profitez davantage d'un compte",
-  "guestSubtitle": "Chaque transfert est un lien sécurisé. Un compte vous donne simplement plus de contrôle.",
-  "guestTransfer": "Transfert invité",
-  "accountTransfer": "Transfert avec compte",
-  "noAccount": "Sans compte",
-  "account": "Compte",
-  "included": "Inclus",
-  "bestFor": "Idéal pour",
   "guestText": "Téléversez un fichier, définissez un mot de passe et obtenez un lien partageable en quelques secondes.",
-  "guestFeatures": [
-    "Chiffrement de bout en bout avec mot de passe",
-    "Expiration et limites de téléchargement flexibles",
-    "Entièrement anonyme, sans inscription"
-  ],
-  "guestBest": ["Partages ponctuels et rapides", "Expéditeurs anonymes"],
-  "accountText": "Tout ce qui est inclus dans un transfert invité, avec un contrôle complet après l'envoi.",
-  "accountFeatures": [
-    "Notifier un destinataire par e-mail",
-    "Voir ou modifier le mot de passe à tout moment",
-    "Modifier la limite de téléchargements et l'expiration",
-    "Supprimer un transfert avant son expiration"
-  ],
-  "accountBest": [
-    "Partage récurrent ou géré",
-    "Envoi à des destinataires connus"
-  ],
-  "startTransfer": "Démarrer un transfert",
-  "createFreeAccount": "Créer un compte gratuit",
   "ctaTitle": "Prêt à transférer ?",
   "ctaText": "Envoyez un lien sécurisé en quelques secondes et créez un compte pour gérer vos transferts et notifier vos destinataires par e-mail.",
   "getStarted": "Commencer",

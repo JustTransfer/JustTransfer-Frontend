@@ -23,34 +23,7 @@
   "autoDeletionText": "Los enlaces caducan tras la duración o el límite de descargas que elijas.",
   "openSource": "Código abierto",
   "openSourceText": "Nuestro código es público y auditable.",
-  "guestTitle": "Envía como invitado o desbloquea más con una cuenta",
-  "guestSubtitle": "Cada transferencia es un enlace seguro. Una cuenta simplemente te da más control sobre él.",
-  "guestTransfer": "Transferencia como invitado",
-  "accountTransfer": "Transferencia con cuenta",
-  "noAccount": "Sin cuenta",
-  "account": "Cuenta",
-  "included": "Incluye",
-  "bestFor": "Ideal para",
   "guestText": "Sube un archivo, establece una contraseña y obtén un enlace para compartir en segundos.",
-  "guestFeatures": [
-    "Cifrado de extremo a extremo con contraseña",
-    "Caducidad y límites de descarga flexibles",
-    "Totalmente anónimo, sin registro"
-  ],
-  "guestBest": ["Envíos rápidos y puntuales", "Remitentes anónimos"],
-  "accountText": "Todo lo de una transferencia como invitado, más control total después del envío.",
-  "accountFeatures": [
-    "Notificar a un destinatario por correo electrónico",
-    "Ver o cambiar la contraseña en cualquier momento",
-    "Modificar el límite de descargas y la caducidad",
-    "Eliminar una transferencia antes de tiempo"
-  ],
-  "accountBest": [
-    "Envíos recurrentes o gestionados",
-    "Envíos a destinatarios conocidos"
-  ],
-  "startTransfer": "Iniciar una transferencia",
-  "createFreeAccount": "Crear una cuenta gratuita",
   "ctaTitle": "¿Listo para transferir?",
   "ctaText": "Envía un enlace seguro en segundos y crea una cuenta para gestionar tus transferencias y notificar a los destinatarios por correo electrónico.",
   "getStarted": "Empezar",
