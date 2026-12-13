@@ -113,7 +113,7 @@ function PlanTile({ title, price, tagline, stats, inherits, features, highlighte
                 </Box>
             </Box>
 
-            <Box sx={{ pt: 2.5, display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: 1 }}>
+            <Box sx={{ pt: 2.5, display: "flex", flexDirection: "column", justifyContent: action ? "flex-end" : "center", gap: 1 }}>
                 {status}
                 {action}
             </Box>
