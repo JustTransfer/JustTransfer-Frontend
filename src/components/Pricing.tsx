@@ -38,61 +38,67 @@ type PlanTileProps = {
     action?: ReactNode;
 };
 
+// Grid rows per tile: header, limit rows, features, footer
+const STAT_ROWS = 4;
+const TILE_ROWS = STAT_ROWS + 3;
+
 function PlanTile({ title, price, tagline, stats, inherits, features, highlighted, badge, status, action }: PlanTileProps) {
     const { t } = useTranslation("pricing");
+
+    // Pad to a fixed number of limit rows so every tile shares the same grid rows
+    const statRows: (Stat | null)[] = [...stats, ...Array(STAT_ROWS - stats.length).fill(null)];
 
     return (
         <Box
             sx={{
                 position: "relative",
-                display: "flex",
-                flexDirection: "column",
-                gap: 2,
-                p: { xs: 2.5, md: 3 },
+                display: "grid",
+                gridRow: `span ${TILE_ROWS}`,
+                gridTemplateRows: "subgrid",
+                rowGap: 0,
+                p: { xs: 2.5, md: 3.5 },
                 borderRadius: 4,
                 border: "1px solid",
                 borderColor: highlighted ? "primary.main" : "#ead3e1",
                 backgroundColor: highlighted ? "#fff0f8" : "#ffffff",
                 boxShadow: highlighted ? "0 20px 50px rgba(83, 24, 60, 0.18)" : "0 10px 30px rgba(83, 24, 60, 0.08)",
-                flex: { xs: "1 1 100%", sm: "1 1 280px", lg: "1 1 0" },
                 minWidth: 0,
             }}
         >
             {badge}
 
-            <Box>
+            <Box sx={{ pb: 2 }}>
                 <Typography variant="h6" component="h3" sx={{ fontWeight: 600 }}>
                     {title}
                 </Typography>
                 <Box sx={{ minHeight: 48, display: "flex", alignItems: "center" }}>
                     {price}
                 </Box>
-                <Typography variant="body2" sx={{ color: "#7a6474", minHeight: { lg: 40 } }}>
+                <Typography variant="body2" sx={{ color: "#7a6474" }}>
                     {tagline}
                 </Typography>
             </Box>
 
-            {/* Limits: same rows in every tile so plans compare at a glance */}
-            <Box component="dl" sx={{ m: 0, minHeight: { lg: 4 * 30 } }}>
-                {stats.map(({ label, value }) => (
-                    <Box
-                        key={label}
-                        sx={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            gap: 1,
-                            py: 0.5,
-                            borderBottom: "1px dashed #ecd9e4",
-                        }}
-                    >
-                        <Typography component="dt" variant="body2" sx={{ color: "#7a6474" }}>{label}</Typography>
-                        <Typography component="dd" variant="body2" sx={{ m: 0, fontWeight: 700, textAlign: "right" }}>{value}</Typography>
-                    </Box>
-                ))}
-            </Box>
+            {/* Limits: one grid row each, so values line up across plans */}
+            {statRows.map((stat, i) => stat ? (
+                <Box
+                    key={stat.label}
+                    sx={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        gap: 1.5,
+                        py: 0.75,
+                        borderBottom: "1px dashed #ecd9e4",
+                    }}
+                >
+                    <Typography variant="body2" sx={{ color: "#7a6474" }}>{stat.label}</Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 700, textAlign: "right", whiteSpace: "nowrap" }}>{stat.value}</Typography>
+                </Box>
+            ) : <Box key={`empty-${i}`} aria-hidden />)}
 
             {/* Only what this plan adds on top of the previous one */}
-            <Box sx={{ flexGrow: 1 }}>
+            <Box sx={{ pt: 2.5 }}>
                 {inherits && (
                     <Typography variant="caption" component="p" sx={{ fontWeight: 600, color: "#9a7f8f", mb: 1 }}>
                         {t("everythingIn", { plan: inherits })}
@@ -108,8 +114,10 @@ function PlanTile({ title, price, tagline, stats, inherits, features, highlighte
                 </Box>
             </Box>
 
-            {status}
-            {action}
+            <Box sx={{ pt: 2.5, display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: 1 }}>
+                {status}
+                {action}
+            </Box>
         </Box>
     );
 }
@@ -216,7 +224,14 @@ export default function Pricing({ isLoggedIn, currentPlan, currentPeriodEnd, onS
                 </Typography>
             </Box>
 
-            <Box sx={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "stretch", gap: 2 }}>
+            <Box
+                sx={{
+                    display: "grid",
+                    gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))", lg: "repeat(4, minmax(0, 1fr))" },
+                    columnGap: { xs: 2, md: 2.5 },
+                    rowGap: 4,
+                }}
+            >
 
                 {/* Link transfer */}
                 <PlanTile
