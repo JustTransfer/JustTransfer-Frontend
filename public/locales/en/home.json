@@ -23,34 +23,7 @@
   "autoDeletionText": "Links expire after your chosen lifetime or download limit.",
   "openSource": "Open source",
   "openSourceText": "Our code is public and auditable.",
-  "guestTitle": "Send as a guest, or unlock more with an account",
-  "guestSubtitle": "Every transfer is a secure link. An account just gives you more control over it.",
-  "guestTransfer": "Guest transfer",
-  "accountTransfer": "Account transfer",
-  "noAccount": "No account",
-  "account": "Account",
-  "included": "Included",
-  "bestFor": "Best for",
   "guestText": "Upload a file, set a password, and get a shareable link in seconds.",
-  "guestFeatures": [
-    "End-to-end encryption with a password",
-    "Flexible expiry and download limits",
-    "Fully anonymous, no sign-up"
-  ],
-  "guestBest": ["One-off, quick shares", "Anonymous senders"],
-  "accountText": "Everything in a guest transfer, plus full control after you hit send.",
-  "accountFeatures": [
-    "Notify a recipient by email",
-    "View or change the password anytime",
-    "Update download limit and expiry",
-    "Delete a transfer early"
-  ],
-  "accountBest": [
-    "Recurring or managed sharing",
-    "Sending to known recipients"
-  ],
-  "startTransfer": "Start a transfer",
-  "createFreeAccount": "Create a free account",
   "ctaTitle": "Ready to transfer?",
   "ctaText": "Send a secure link in seconds and create an account to manage your transfers and notify recipients by email.",
   "getStarted": "Get started",

@@ -23,34 +23,7 @@
   "autoDeletionText": "I link scadono dopo la durata o il limite di download scelto.",
   "openSource": "Open source",
   "openSourceText": "Il nostro codice è pubblico e verificabile.",
-  "guestTitle": "Invia come ospite o sblocca più funzioni con un account",
-  "guestSubtitle": "Ogni trasferimento è un link sicuro. Un account ti dà semplicemente più controllo.",
-  "guestTransfer": "Trasferimento ospite",
-  "accountTransfer": "Trasferimento con account",
-  "noAccount": "Nessun account",
-  "account": "Account",
-  "included": "Incluso",
-  "bestFor": "Ideale per",
   "guestText": "Carica un file, imposta una password e ottieni un link condivisibile in pochi secondi.",
-  "guestFeatures": [
-    "Crittografia end-to-end con password",
-    "Scadenza e limiti di download flessibili",
-    "Completamente anonimo, senza registrazione"
-  ],
-  "guestBest": ["Condivisioni rapide occasionali", "Mittenti anonimi"],
-  "accountText": "Tutto ciò che offre un trasferimento ospite, con controllo completo dopo l'invio.",
-  "accountFeatures": [
-    "Notifica il destinatario via e-mail",
-    "Visualizza o modifica la password in qualsiasi momento",
-    "Aggiorna limite di download e scadenza",
-    "Elimina prima un trasferimento"
-  ],
-  "accountBest": [
-    "Condivisione ricorrente o gestita",
-    "Invio a destinatari conosciuti"
-  ],
-  "startTransfer": "Avvia un trasferimento",
-  "createFreeAccount": "Crea un account gratuito",
   "ctaTitle": "Pronto a trasferire?",
   "ctaText": "Invia un link sicuro in pochi secondi e crea un account per gestire i trasferimenti e notificare i destinatari via e-mail.",
   "getStarted": "Inizia",
