@@ -6,6 +6,7 @@ import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
 import CheckIcon from "@mui/icons-material/Check";
+import PersonOffOutlinedIcon from "@mui/icons-material/PersonOffOutlined";
 
 import { useServerConfig } from "../hooks/useServerConfig";
 import { useLangNavigate } from "../hooks/useLangNavigate";
@@ -112,7 +113,7 @@ function PlanTile({ title, price, tagline, stats, inherits, features, highlighte
                 </Box>
             </Box>
 
-            <Box sx={{ pt: 2.5, display: "flex", flexDirection: "column", justifyContent: "center", gap: 1 }}>
+            <Box sx={{ pt: 2.5, display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: 1 }}>
                 {status}
                 {action}
             </Box>
@@ -234,17 +235,18 @@ export default function Pricing({ isLoggedIn, currentPlan, currentPeriodEnd, onS
                 {/* Link transfer */}
                 <PlanTile
                     title={t("linkTransfer")}
-                    price={
-                        <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", columnGap: 1.5 }}>
-                            {priceText(t("free"))}
-                            <Chip label={t("noSignUp")} size="small" sx={{ ...chipSx, alignSelf: "center" }} />
-                        </Box>
-                    }
+                    price={priceText(t("free"))}
                     tagline={t("linkTagline")}
                     stats={linkStats(config?.max_file_size_link, config?.max_lifetime_link, config?.max_downloads_link)}
                     features={[t("encryption"), t("flexibleLimits")]}
+                    status={
+                        <Typography variant="caption" sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 0.5, color: "#7a6474" }}>
+                            <PersonOffOutlinedIcon sx={{ fontSize: 16 }} />
+                            {t("noSignUp")}
+                        </Typography>
+                    }
                     action={!isLoggedIn && (
-                        <Button variant="outlined" fullWidth onClick={() => navigate("/register")}>
+                        <Button variant="outlined" fullWidth href="#transfer-form">
                             {t("getStarted")}
                         </Button>
                     )}
