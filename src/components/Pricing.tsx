@@ -114,7 +114,7 @@ function PlanTile({ title, price, tagline, stats, inherits, features, highlighte
                 </Box>
             </Box>
 
-            <Box sx={{ pt: 2.5, display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: 1 }}>
+            <Box sx={{ pt: 2.5, display: "flex", flexDirection: "column", justifyContent: "center", gap: 1 }}>
                 {status}
                 {action}
             </Box>
@@ -164,7 +164,7 @@ export default function Pricing({ isLoggedIn, currentPlan, currentPeriodEnd, onS
         : null;
 
     const chipSx = {
-        alignSelf: "flex-start",
+        alignSelf: "center",
         fontWeight: 600,
         backgroundColor: "#fff1f8",
         border: "1px solid #e7bfd7",
