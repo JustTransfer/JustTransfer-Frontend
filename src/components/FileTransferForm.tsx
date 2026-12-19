@@ -81,6 +81,26 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
     const [selectedFile, setSelectedFile] = useState<File | null>(null)
     const [isDragging, setIsDragging] = useState(false);
 
+    const [downloadsValue, setDownloadsValue] = useState(String(maxDownloads));
+    const [lifetimeValue, setLifetimeValue] = useState(String(maxLifetime));
+
+    // Places a unit label right after the typed number (Roboto digits are 1ch wide),
+    // so it stays next to the value instead of after the native spin buttons.
+    const unitAfterValue = (value: string, unit: string) =>
+        value === "" ? undefined : (
+            <InputAdornment
+                position="end"
+                sx={{
+                    position: "absolute",
+                    left: `calc(14px + ${value.length}ch + 0.5ch)`,
+                    pointerEvents: "none",
+                    m: 0,
+                }}
+            >
+                {unit}
+            </InputAdornment>
+        );
+
     const [isUsingPassword, setIsUsingPassword] = useState(false);
     const [password, setPassword] = useState("");
     const [isStrong, setIsStrong] = useState(false);
@@ -504,11 +524,15 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
                                 type="number"
                                 slotProps={{
                                     htmlInput: { min: 1, max: maxDownloads },
+                                    input: {
+                                        endAdornment: unitAfterValue(downloadsValue, t("transfer:unitDownloads", { count: Number(downloadsValue) })),
+                                    },
                                 }}
                                 variant="outlined"
                                 fullWidth
                                 required
                                 defaultValue={maxDownloads}
+                                onChange={(e) => setDownloadsValue(e.target.value)}
                                 helperText={
                                     maxDownloads
                                         ? t("transfer:maxAllowed", { value: maxDownloads })
@@ -522,11 +546,15 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
                                 type="number"
                                 slotProps={{
                                     htmlInput: { min: 1, max: maxLifetime },
+                                    input: {
+                                        endAdornment: unitAfterValue(lifetimeValue, t("transfer:unitDays", { count: Number(lifetimeValue) })),
+                                    },
                                 }}
                                 variant="outlined"
                                 fullWidth
                                 required
                                 defaultValue={maxLifetime}
+                                onChange={(e) => setLifetimeValue(e.target.value)}
                                 helperText={
                                     maxLifetime
                                         ? t("transfer:maxDays", { value: maxLifetime })
