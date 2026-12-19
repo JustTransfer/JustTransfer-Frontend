@@ -6,6 +6,15 @@ import { frontendUrl } from "../handlers/config";
 
 const baseUrl = frontendUrl.replace(/\/+$/, "");
 
+const ogLocales: Record<string, string> = {
+    en: "en_US",
+    fr: "fr_FR",
+    de: "de_DE",
+    it: "it_IT",
+    es: "es_ES",
+    pt: "pt_PT",
+};
+
 function upsertHeadTag(selector: string, tagName: "meta" | "link", attributes: Record<string, string>) {
     let element = document.head.querySelector(selector);
     if (!element) {
@@ -33,6 +42,10 @@ export default function Seo({ title, description }: { title: string; description
 
         upsertHeadTag('meta[name="description"]', "meta", { name: "description", content: description });
         upsertHeadTag('link[rel="canonical"]', "link", { rel: "canonical", href: canonicalUrl });
+        upsertHeadTag('meta[property="og:title"]', "meta", { property: "og:title", content: title });
+        upsertHeadTag('meta[property="og:description"]', "meta", { property: "og:description", content: description });
+        upsertHeadTag('meta[property="og:url"]', "meta", { property: "og:url", content: canonicalUrl });
+        upsertHeadTag('meta[property="og:locale"]', "meta", { property: "og:locale", content: ogLocales[lang] ?? "en_US" });
 
         const alternates = [...supportedLanguages, "x-default"].map((hreflang) => {
             const link = document.createElement("link");
