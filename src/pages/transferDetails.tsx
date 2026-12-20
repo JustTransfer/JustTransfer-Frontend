@@ -601,7 +601,7 @@ export default function TransferDetails() {
                                                                 maxDownloadsInvalid
                                                                     ? t("transfer:between", { max: maxDownloadsAccount })
                                                                     : maxDownloadsAccount
-                                                                        ? t("transfer:maxAllowed", { value: maxDownloadsAccount })
+                                                                        ? t("transfer:maxAllowed", { count: maxDownloadsAccount })
                                                                         : undefined
                                                             }
                                                         />

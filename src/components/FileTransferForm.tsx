@@ -84,6 +84,10 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
     const [downloadsValue, setDownloadsValue] = useState(String(maxDownloads));
     const [lifetimeValue, setLifetimeValue] = useState(String(maxLifetime));
 
+    // Same rule as the transfer details page: empty, below 1 or above the max is invalid.
+    const isOutOfRange = (value: string, max: number) =>
+        value === "" || Number(value) < 1 || (!!max && Number(value) > max);
+
     // Places a unit label right after the typed number (Roboto digits are 1ch wide),
     // so it stays next to the value instead of after the native spin buttons.
     const unitAfterValue = (value: string, unit: string) =>
@@ -533,9 +537,10 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
                                 required
                                 defaultValue={maxDownloads}
                                 onChange={(e) => setDownloadsValue(e.target.value)}
+                                error={isOutOfRange(downloadsValue, maxDownloads)}
                                 helperText={
-                                    maxDownloads
-                                        ? t("transfer:maxAllowed", { value: maxDownloads })
+                                    isOutOfRange(downloadsValue, maxDownloads)
+                                        ? t("transfer:between", { max: maxDownloads })
                                         : undefined
                                 }
                             />
@@ -555,9 +560,10 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
                                 required
                                 defaultValue={maxLifetime}
                                 onChange={(e) => setLifetimeValue(e.target.value)}
+                                error={isOutOfRange(lifetimeValue, maxLifetime)}
                                 helperText={
-                                    maxLifetime
-                                        ? t("transfer:maxDays", { value: maxLifetime })
+                                    isOutOfRange(lifetimeValue, maxLifetime)
+                                        ? t("transfer:betweenDays", { max: maxLifetime })
                                         : undefined
                                 }
                             />
