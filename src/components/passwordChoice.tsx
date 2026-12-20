@@ -23,15 +23,9 @@ interface PasswordChoiceProps {
     onStrengthChange: (isStrong: boolean) => void;
     errorPassword: boolean;
     errorWeakPassword: boolean;
-    /** Controlled confirm field; leave out to keep it uncontrolled (read through FormData). */
-    confirmPassword?: string;
+    confirmPassword?: string; // Controlled confirm field; leave out to keep it uncontrolled (read through FormData).
     onConfirmPasswordChange?: (confirmPassword: string) => void;
-    /** Overrides for the defaults used by the file transfer form. */
-    autoDescription?: string;
-    passwordLabel?: string;
-    confirmPasswordLabel?: string;
-    /** Render without its own title and frame, to sit inside a panel that already has them. */
-    embedded?: boolean;
+    isUpdate?: boolean;
 }
 
 export default function PasswordChoice({
@@ -44,10 +38,7 @@ export default function PasswordChoice({
     errorWeakPassword,
     confirmPassword,
     onConfirmPasswordChange,
-    autoDescription,
-    passwordLabel,
-    confirmPasswordLabel,
-    embedded = false,
+    isUpdate = false,
 }: PasswordChoiceProps) {
 
     const { t } = useTranslation(["transfer", "errors", "auth"]);
@@ -74,7 +65,7 @@ export default function PasswordChoice({
             width: "100%",
             textAlign: "left",
             gap: 1,
-            ...(!embedded && {
+            ...(!isUpdate && {
                 p: { xs: 1.5, sm: 2 },
                 borderRadius: 3,
                 border: "1px solid",
@@ -82,7 +73,7 @@ export default function PasswordChoice({
                 backgroundColor: "background.paper",
             }),
         }}>
-            {!embedded && (
+            {!isUpdate && (
                 <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
                     {t("transfer:passwordChoice")}
                 </Typography>
@@ -116,7 +107,7 @@ export default function PasswordChoice({
                             color="text.secondary"
                             sx={{ display: "block", lineHeight: 1.8 }}
                         >
-                            {autoDescription ?? t("transfer:autoDescription")}
+                            {isUpdate ? t("transfer:replacePassword") : t("transfer:autoDescription")}
                         </Typography>
                     </Box>
                 </ToggleButton>
@@ -146,7 +137,7 @@ export default function PasswordChoice({
 
             <Collapse in={isUsingPassword} unmountOnExit>
                 <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                    <TextField label={passwordLabel ?? t("auth:password")} name="password" type={showPassword ? "text" : "password"} variant="outlined" fullWidth required
+                    <TextField label={isUpdate ? t("auth:newPassword") : t("auth:password")} name="password" type={showPassword ? "text" : "password"} variant="outlined" fullWidth required
                         value={password}
                         onChange={(e) => onPasswordChange(e.target.value)}
                         error={errorWeakPassword}
@@ -169,7 +160,7 @@ export default function PasswordChoice({
 
                     <PasswordStrength password={password} onStrengthChange={onStrengthChange} />
 
-                    <TextField label={confirmPasswordLabel ?? t("auth:confirmPassword")} name="confirmPassword" type="password" variant="outlined" fullWidth required
+                    <TextField label={isUpdate ? t("auth:confirmNewPassword") : t("auth:confirmPassword")} name="confirmPassword" type="password" variant="outlined" fullWidth required
                         value={confirmPassword}
                         onChange={onConfirmPasswordChange && ((e) => onConfirmPasswordChange(e.target.value))}
                         error={errorPassword}

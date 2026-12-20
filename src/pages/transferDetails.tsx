@@ -640,7 +640,7 @@ export default function TransferDetails() {
 
                                                 <Stack spacing={2}>
                                                     <PasswordChoice
-                                                        embedded
+                                                        isUpdate
                                                         isUsingPassword={isUsingManualPassword}
                                                         onModeChange={handlePasswordModeChange}
                                                         password={newPassword}
@@ -650,9 +650,6 @@ export default function TransferDetails() {
                                                         onStrengthChange={setIsNewPasswordStrong}
                                                         errorPassword={errorNewPasswordMismatch}
                                                         errorWeakPassword={errorWeakNewPassword}
-                                                        autoDescription={t("transfer:replacePassword")}
-                                                        passwordLabel={t("auth:newPassword")}
-                                                        confirmPasswordLabel={t("auth:confirmNewPassword")}
                                                     />
 
                                                     <Button
