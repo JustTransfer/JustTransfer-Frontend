@@ -5,24 +5,13 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
-import InputAdornment from "@mui/material/InputAdornment";
 import AddBoxIcon from '@mui/icons-material/AddBox';
 import DescriptionIcon from '@mui/icons-material/Description';
-import Accordion from "@mui/material/Accordion";
-import AccordionSummary from "@mui/material/AccordionSummary";
-import AccordionDetails from "@mui/material/AccordionDetails";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import Switch from "@mui/material/Switch";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import Tooltip from "@mui/material/Tooltip";
-import Dialog from "@mui/material/Dialog";
-import DialogContent from "@mui/material/DialogContent";
-import DialogActions from "@mui/material/DialogActions";
-import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
 
 import { useNotification } from "../hooks/useNotificationContext";
 import { useLangPath } from "../hooks/useLangNavigate";
 import PasswordChoice from "./passwordChoice";
+import TransferSettings from "./transferSettings";
 import AcceptTermsService from "./acceptTermsService";
 import { formatSize, parseTransferLink } from "../handlers/utils";
 import TransferQrDialog from "./TransferQrDialog";
@@ -74,29 +63,8 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
     const [selectedFile, setSelectedFile] = useState<File | null>(null)
     const [isDragging, setIsDragging] = useState(false);
 
-    const [downloadsValue, setDownloadsValue] = useState(String(maxDownloads));
-    const [lifetimeValue, setLifetimeValue] = useState(String(maxLifetime));
-
-    // Same rule as the transfer details page: empty, below 1 or above the max is invalid.
-    const isOutOfRange = (value: string, max: number) =>
-        value === "" || Number(value) < 1 || (!!max && Number(value) > max);
-
-    // Places a unit label right after the typed number (Roboto digits are 1ch wide),
-    // so it stays next to the value instead of after the native spin buttons.
-    const unitAfterValue = (value: string, unit: string) =>
-        value === "" ? undefined : (
-            <InputAdornment
-                position="end"
-                sx={{
-                    position: "absolute",
-                    left: `calc(14px + ${value.length}ch + 0.5ch)`,
-                    pointerEvents: "none",
-                    m: 0,
-                }}
-            >
-                {unit}
-            </InputAdornment>
-        );
+    const [downloads, setDownloads] = useState<number | "">(maxDownloads);
+    const [lifetime, setLifetime] = useState<number | "">(maxLifetime);
 
     const [isUsingPassword, setIsUsingPassword] = useState(false);
     const [password, setPassword] = useState("");
@@ -120,8 +88,6 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
             setErrorWeakPassword(false);
         }
     };
-
-    const [openSignWarning, setOpenSignWarning] = useState(false);
 
     const [isSending, setIsSending] = useState(false);
     const [progress, setProgress] = useState(0);
@@ -191,6 +157,8 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
         setIsStrong(false);
         setAcceptedTerms(false);
         setIsSigned(false);
+        setDownloads(maxDownloads);
+        setLifetime(maxLifetime);
     };
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -380,134 +348,17 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
                     errorWeakPassword={errorWeakPassword}
                 />
 
-                <Accordion
-                    disableGutters
-                    elevation={0}
-                    sx={{
-                        width: "100%",
-                        border: "1px solid",
-                        borderColor: "divider",
-                        borderRadius: 2,
-                        "&:before": {
-                            display: "none",
-                        },
-                    }}
-                >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                        <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
-                            {t("transfer:settings")}
-                        </Typography>
-                    </AccordionSummary>
-
-                    <AccordionDetails
-                        sx={{
-                            display: "flex",
-                            flexDirection: "column",
-                            gap: 2,
-                        }}
-                    >
-                        <Box
-                            sx={{
-                                display: "grid",
-                                gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
-                                gap: 2,
-                            }}
-                        >
-                            <TextField
-                                label={t("transfer:maxDownloads")}
-                                name="maxDownloads"
-                                type="number"
-                                slotProps={{
-                                    htmlInput: { min: 1, max: maxDownloads },
-                                    input: {
-                                        endAdornment: unitAfterValue(downloadsValue, t("transfer:unitDownloads", { count: Number(downloadsValue) })),
-                                    },
-                                }}
-                                variant="outlined"
-                                fullWidth
-                                required
-                                defaultValue={maxDownloads}
-                                onChange={(e) => setDownloadsValue(e.target.value)}
-                                error={isOutOfRange(downloadsValue, maxDownloads)}
-                                helperText={
-                                    isOutOfRange(downloadsValue, maxDownloads)
-                                        ? t("transfer:between", { max: maxDownloads })
-                                        : undefined
-                                }
-                            />
-
-                            <TextField
-                                label={t("transfer:lifetime")}
-                                name="lifetime"
-                                type="number"
-                                slotProps={{
-                                    htmlInput: { min: 1, max: maxLifetime },
-                                    input: {
-                                        endAdornment: unitAfterValue(lifetimeValue, t("transfer:unitDays", { count: Number(lifetimeValue) })),
-                                    },
-                                }}
-                                variant="outlined"
-                                fullWidth
-                                required
-                                defaultValue={maxLifetime}
-                                onChange={(e) => setLifetimeValue(e.target.value)}
-                                error={isOutOfRange(lifetimeValue, maxLifetime)}
-                                helperText={
-                                    isOutOfRange(lifetimeValue, maxLifetime)
-                                        ? t("transfer:betweenDays", { max: maxLifetime })
-                                        : undefined
-                                }
-                            />
-                        </Box>
-
-                        {/* Sign transfer toggle */}
-                        <Box
-                            sx={{
-                                p: { xs: 1.5, sm: 2 },
-                                borderRadius: 2,
-                                border: "1px solid",
-                                borderColor: "divider",
-                                textAlign: "left",
-                            }}
-                        >
-                            <Tooltip
-                                title={canSign ? "" : t("transfer:signIn")}
-                                disableHoverListener={canSign}
-                            >
-                                <span style={{ display: "inline-flex" }}>
-                                    <FormControlLabel
-                                        sx={{ m: 0, alignItems: "flex-start", gap: 1 }}
-                                        control={
-                                            <Switch
-                                                checked={isSigned}
-                                                disabled={!canSign}
-                                                onChange={(e) => {
-                                                    if (e.target.checked) {
-                                                        setOpenSignWarning(true);
-                                                    } else {
-                                                        setIsSigned(false);
-                                                    }
-                                                }}
-                                            />
-                                        }
-                                        label={
-                                            <Box>
-                                                <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                                                    {t("transfer:sign")}
-                                                </Typography>
-                                                <Typography variant="caption" color="text.secondary">
-                                                    {canSign
-                                                        ? t("transfer:signDescription")
-                                                        : t("transfer:accountOnly")}
-                                                </Typography>
-                                            </Box>
-                                        }
-                                    />
-                                </span>
-                            </Tooltip>
-                        </Box>
-                    </AccordionDetails>
-                </Accordion>
+                <TransferSettings
+                    maxDownloads={downloads}
+                    onMaxDownloadsChange={setDownloads}
+                    lifetime={lifetime}
+                    onLifetimeChange={setLifetime}
+                    maxDownloadsLimit={maxDownloads}
+                    maxLifetimeLimit={maxLifetime}
+                    canSign={canSign}
+                    isSigned={isSigned}
+                    onSignedChange={setIsSigned}
+                />
 
                 {
                     type === "link" ? (
@@ -553,48 +404,6 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
                 title={t("transfer:linkReady")}
                 {...parseTransferLink(link)}
             />
-
-            {/* Sign warning dialog */}
-            <Dialog
-                open={openSignWarning}
-                onClose={() => setOpenSignWarning(false)}
-                maxWidth="xs"
-                fullWidth
-            >
-                <DialogContent sx={{ pt: 4, px: 3.5, pb: 2 }}>
-                    <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2.5, textAlign: "center" }}>
-                        <Box sx={{
-                            width: 56, height: 56, borderRadius: "50%",
-                            display: "flex", alignItems: "center", justifyContent: "center",
-                            backgroundColor: "#fff4e5",
-                        }}>
-                            <WarningAmberRoundedIcon sx={{ fontSize: 28, color: "#ed6c02" }} />
-                        </Box>
-                        <Box>
-                            <Typography variant="h6" sx={{ fontWeight: 700 }}>
-                                {t("transfer:emailVisible")}
-                            </Typography>
-                            <Typography variant="body2" color="text.secondary">
-                                {t("transfer:signWarning")}
-                            </Typography>
-                        </Box>
-                    </Box>
-                </DialogContent>
-                <DialogActions sx={{ px: 3.5, pb: 3.5, pt: 1, gap: 1.5 }}>
-                    <Button fullWidth variant="outlined" onClick={() => setOpenSignWarning(false)}>
-                        {t("transfer:cancel")}
-                    </Button>
-                    <Button
-                        fullWidth
-                        variant="contained"
-                        color="warning"
-                        onClick={() => { setIsSigned(true); setOpenSignWarning(false); }}
-                        autoFocus
-                    >
-                        {t("transfer:continue")}
-                    </Button>
-                </DialogActions>
-            </Dialog>
         </>
     );
 }

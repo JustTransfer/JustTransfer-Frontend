@@ -215,3 +215,8 @@ export function parseTransferLink(fullLink: string): { transferId: string; passw
     return { transferId: "", password: "" };
   }
 }
+
+// A transfer setting (max downloads, lifetime) must be filled in and between 1 and its max (when there is one).
+export function isSettingOutOfRange(value: number | "", max?: number) {
+    return value === "" || value < 1 || (!!max && value > max);
+}
