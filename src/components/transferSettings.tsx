@@ -98,7 +98,7 @@ export default function TransferSettings({
                 value={maxDownloads}
                 onChange={(e) => onMaxDownloadsChange(toValue(e.target.value))}
                 error={maxDownloadsInvalid}
-                helperText={maxDownloadsInvalid ? t("transfer:between", { max: maxDownloadsLimit }) : undefined}
+                helperText={maxDownloadsInvalid ? t("transfer:betweenDownloads", { max: maxDownloadsLimit }) : undefined}
             />
 
             <TextField
