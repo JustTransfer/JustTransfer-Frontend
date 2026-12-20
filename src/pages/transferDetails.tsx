@@ -25,15 +25,12 @@ import KeyIcon from "@mui/icons-material/Key";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
-import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import DownloadIcon from "@mui/icons-material/Download";
 import DeleteIcon from "@mui/icons-material/Delete";
 import SaveIcon from "@mui/icons-material/Save";
 import PersonIcon from "@mui/icons-material/Person";
 import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
 import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
-import ToggleButton from "@mui/material/ToggleButton";
-import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Collapse from "@mui/material/Collapse";
 
 import { QRCodeSVG } from "qrcode.react";
@@ -47,9 +44,10 @@ import { getOneLinkMessageMetadata, getOneLinkMessage, updateMessageLink, update
 import { getSavedTransfers, addSavedTransfer } from "../handlers/crypto";
 import { deleteLinkMessageAPI } from "../handlers/api_link";
 import { deleteSavedTransferAPI } from "../handlers/api";
-import { formatSize, formatCreated, relativeExpire, expireColor, genericDownloadFile } from "../handlers/utils";
+import { formatSize, formatCreated, relativeExpire, expireColor, genericDownloadFile, isSettingOutOfRange } from "../handlers/utils";
 import { frontendUrl } from "../handlers/config";
-import PasswordStrength from "../components/passwordStrength";
+import PasswordChoice from "../components/passwordChoice";
+import TransferSettings from "../components/transferSettings";
 import LinearProgressWithLabel from "../components/LinearProgressWithLabel";
 import { useSpeedMeter } from "../handlers/useSpeedMeter";
 import { useTranslation } from "react-i18next";
@@ -81,7 +79,6 @@ export default function TransferDetails() {
     const [newPassword, setNewPassword] = useState("");
     const [confirmNewPassword, setConfirmNewPassword] = useState("");
     const [isNewPasswordStrong, setIsNewPasswordStrong] = useState(false);
-    const [showNewPassword, setShowNewPassword] = useState(false);
     const [errorWeakNewPassword, setErrorWeakNewPassword] = useState(false);
     const [errorNewPasswordMismatch, setErrorNewPasswordMismatch] = useState(false);
 
@@ -201,16 +198,12 @@ export default function TransferDetails() {
         }
     }
 
-    const handlePasswordModeChange = (_event: React.MouseEvent<HTMLElement>, nextValue: string | null) => {
-        if (nextValue === null) return;
-
-        const manual = nextValue === "manual";
+    const handlePasswordModeChange = (manual: boolean) => {
         setIsUsingManualPassword(manual);
 
         setNewPassword("");
         setConfirmNewPassword("");
         setIsNewPasswordStrong(false);
-        setShowNewPassword(false);
         setErrorWeakNewPassword(false);
         setErrorNewPasswordMismatch(false);
     };
@@ -219,8 +212,8 @@ export default function TransferDetails() {
         ? maxDownloads !== message.messageData.max_downloads || lifetimeDays !== (message.messageData.lifetime ?? 0)
         : false;
 
-    const maxDownloadsInvalid = maxDownloads === "" || (maxDownloadsAccount ? maxDownloads < 1 || maxDownloads > maxDownloadsAccount : maxDownloads < 1);
-    const lifetimeInvalid = lifetimeDays === "" || (maxLifetimeAccount ? lifetimeDays < 1 || lifetimeDays > maxLifetimeAccount : lifetimeDays < 1);
+    const maxDownloadsInvalid = isSettingOutOfRange(maxDownloads, maxDownloadsAccount);
+    const lifetimeInvalid = isSettingOutOfRange(lifetimeDays, maxLifetimeAccount);
 
     async function handleSave() {
         if (!message || maxDownloads === "" || lifetimeDays === "") return;
@@ -307,7 +300,6 @@ export default function TransferDetails() {
             setNewPassword("");
             setConfirmNewPassword("");
             setIsNewPasswordStrong(false);
-            setShowNewPassword(false);
         } catch (e) {
             error(t("transfer:passwordUpdateFailed", { error: e instanceof Error ? e.message : t("errors:errorUnknown") }));
         } finally {
@@ -582,53 +574,15 @@ export default function TransferDetails() {
                                                 </Typography>
 
                                                 <Stack spacing={2}>
-                                                    <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                                                        <TextField
-                                                            label={t("transfer:maxDownloads")}
-                                                            name="maxDownloads"
-                                                            type="number"
-                                                            slotProps={{ htmlInput: { min: 1, max: maxDownloadsAccount } }}
-                                                            variant="outlined"
-                                                            fullWidth
-                                                            required
-                                                            value={maxDownloads}
-                                                            onChange={(e) => {
-                                                                const v = e.target.value;
-                                                                setMaxDownloads(v === "" ? "" : Number(v));
-                                                            }}
-                                                            error={maxDownloadsInvalid}
-                                                            helperText={
-                                                                maxDownloadsInvalid
-                                                                    ? t("transfer:between", { max: maxDownloadsAccount })
-                                                                    : maxDownloadsAccount
-                                                                        ? t("transfer:maxAllowed", { value: maxDownloadsAccount })
-                                                                        : undefined
-                                                            }
-                                                        />
-
-                                                        <TextField
-                                                            label={t("transfer:lifetime")}
-                                                            name="lifetime"
-                                                            type="number"
-                                                            slotProps={{ htmlInput: { min: 1, max: maxLifetimeAccount } }}
-                                                            variant="outlined"
-                                                            fullWidth
-                                                            required
-                                                            value={lifetimeDays}
-                                                            onChange={(e) => {
-                                                                const v = e.target.value;
-                                                                setLifetimeDays(v === "" ? "" : Number(v));
-                                                            }}
-                                                            error={lifetimeInvalid}
-                                                            helperText={
-                                                                lifetimeInvalid
-                                                                    ? t("transfer:betweenDays", { max: maxLifetimeAccount })
-                                                                    : maxLifetimeAccount
-                                                                        ? t("transfer:maxDays", { value: maxLifetimeAccount })
-                                                                        : undefined
-                                                            }
-                                                        />
-                                                    </Stack>
+                                                    <TransferSettings
+                                                        isUpdate
+                                                        maxDownloads={maxDownloads}
+                                                        onMaxDownloadsChange={setMaxDownloads}
+                                                        lifetime={lifetimeDays}
+                                                        onLifetimeChange={setLifetimeDays}
+                                                        maxDownloadsLimit={maxDownloadsAccount}
+                                                        maxLifetimeLimit={maxLifetimeAccount}
+                                                    />
 
                                                     <Button
                                                         fullWidth
@@ -648,99 +602,18 @@ export default function TransferDetails() {
                                                 </Typography>
 
                                                 <Stack spacing={2}>
-                                                    <ToggleButtonGroup
-                                                        exclusive
-                                                        fullWidth
-                                                        value={isUsingManualPassword ? "manual" : "auto"}
-                                                        onChange={handlePasswordModeChange}
-                                                        sx={{
-                                                            display: "grid",
-                                                            gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
-                                                            gap: 1,
-                                                            "& .MuiToggleButtonGroup-grouped": {
-                                                                border: 0,
-                                                                borderRadius: 2,
-                                                                textTransform: "none",
-                                                                px: { xs: 1, sm: 2 },
-                                                                py: { xs: 1, sm: 1.25 },
-                                                                width: "100%",
-                                                            },
-                                                        }}
-                                                    >
-                                                        <ToggleButton value="auto" aria-label={t("transfer:auto")} sx={{ textAlign: "left", alignItems: "flex-start" }}>
-                                                            <Box sx={{ width: "100%" }}>
-                                                                <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                                                                    {t("transfer:auto")}
-                                                                </Typography>
-                                                                <Typography variant="caption" color="text.secondary">
-                                                                    {t("transfer:replacePassword")}
-                                                                </Typography>
-                                                            </Box>
-                                                        </ToggleButton>
-                                                        <ToggleButton value="manual" aria-label={t("transfer:manual")} sx={{ textAlign: "left", alignItems: "flex-start" }}>
-                                                            <Box sx={{ width: "100%" }}>
-                                                                <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                                                                    {t("transfer:manual")}
-                                                                </Typography>
-                                                                <Typography variant="caption" color="text.secondary">
-                                                                    {t("transfer:manualDescription")}
-                                                                </Typography>
-                                                            </Box>
-                                                        </ToggleButton>
-                                                    </ToggleButtonGroup>
-
-                                                    <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1, px: 0.5 }}>
-                                                        <InfoOutlinedIcon sx={{ fontSize: 18, mt: "1px", color: "text.secondary" }} />
-                                                        <Typography variant="caption" sx={{ color: "text.secondary" }}>
-                                                            {t("transfer:passwordChoiceHint")}
-                                                        </Typography>
-                                                    </Box>
-
-                                                    <Collapse in={isUsingManualPassword} unmountOnExit>
-                                                        <Stack spacing={2}>
-                                                            <TextField
-                                                                label={t("auth:newPassword")}
-                                                                name="newPassword"
-                                                                type={showNewPassword ? "text" : "password"}
-                                                                variant="outlined"
-                                                                fullWidth
-                                                                required
-                                                                value={newPassword}
-                                                                onChange={(e) => setNewPassword(e.target.value)}
-                                                                error={errorWeakNewPassword}
-                                                                helperText={errorWeakNewPassword ? t("errors:errorWeakPassword") : ""}
-                                                                slotProps={{
-                                                                    input: {
-                                                                        endAdornment: (
-                                                                            <InputAdornment position="end">
-                                                                                <IconButton
-                                                                                    aria-label={showNewPassword ? t("auth:hidePassword") : t("auth:showPassword")}
-                                                                                    onClick={() => setShowNewPassword((p) => !p)}
-                                                                                >
-                                                                                    {showNewPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
-                                                                                </IconButton>
-                                                                            </InputAdornment>
-                                                                        ),
-                                                                    },
-                                                                }}
-                                                            />
-
-                                                            <PasswordStrength password={newPassword} onStrengthChange={setIsNewPasswordStrong} />
-
-                                                            <TextField
-                                                                label={t("auth:confirmNewPassword")}
-                                                                name="confirmNewPassword"
-                                                                type="password"
-                                                                variant="outlined"
-                                                                fullWidth
-                                                                required
-                                                                value={confirmNewPassword}
-                                                                onChange={(e) => setConfirmNewPassword(e.target.value)}
-                                                                error={errorNewPasswordMismatch}
-                                                                helperText={errorNewPasswordMismatch ? t("errors:errorPasswordMismatch") : ""}
-                                                            />
-                                                        </Stack>
-                                                    </Collapse>
+                                                    <PasswordChoice
+                                                        isUpdate
+                                                        isUsingPassword={isUsingManualPassword}
+                                                        onModeChange={handlePasswordModeChange}
+                                                        password={newPassword}
+                                                        onPasswordChange={setNewPassword}
+                                                        confirmPassword={confirmNewPassword}
+                                                        onConfirmPasswordChange={setConfirmNewPassword}
+                                                        onStrengthChange={setIsNewPasswordStrong}
+                                                        errorPassword={errorNewPasswordMismatch}
+                                                        errorWeakPassword={errorWeakNewPassword}
+                                                    />
 
                                                     <Button
                                                         fullWidth

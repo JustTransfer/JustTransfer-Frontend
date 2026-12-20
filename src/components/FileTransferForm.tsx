@@ -5,31 +5,13 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
-import IconButton from "@mui/material/IconButton";
-import InputAdornment from "@mui/material/InputAdornment";
-import Collapse from "@mui/material/Collapse";
-import ToggleButton from "@mui/material/ToggleButton";
-import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
-import Visibility from "@mui/icons-material/Visibility";
-import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import AddBoxIcon from '@mui/icons-material/AddBox';
 import DescriptionIcon from '@mui/icons-material/Description';
-import Accordion from "@mui/material/Accordion";
-import AccordionSummary from "@mui/material/AccordionSummary";
-import AccordionDetails from "@mui/material/AccordionDetails";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import Switch from "@mui/material/Switch";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import Tooltip from "@mui/material/Tooltip";
-import Dialog from "@mui/material/Dialog";
-import DialogContent from "@mui/material/DialogContent";
-import DialogActions from "@mui/material/DialogActions";
-import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
-import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 
 import { useNotification } from "../hooks/useNotificationContext";
 import { useLangPath } from "../hooks/useLangNavigate";
-import PasswordStrength from "./passwordStrength";
+import PasswordChoice from "./passwordChoice";
+import TransferSettings from "./transferSettings";
 import AcceptTermsService from "./acceptTermsService";
 import { formatSize, parseTransferLink } from "../handlers/utils";
 import TransferQrDialog from "./TransferQrDialog";
@@ -81,6 +63,9 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
     const [selectedFile, setSelectedFile] = useState<File | null>(null)
     const [isDragging, setIsDragging] = useState(false);
 
+    const [downloads, setDownloads] = useState<number | "">(maxDownloads);
+    const [lifetime, setLifetime] = useState<number | "">(maxLifetime);
+
     const [isUsingPassword, setIsUsingPassword] = useState(false);
     const [password, setPassword] = useState("");
     const [isStrong, setIsStrong] = useState(false);
@@ -93,31 +78,22 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
     const [errorPassword, setErrorPassword] = useState(false);
     const [errorWeakPassword, setErrorWeakPassword] = useState(false);
 
-    const [openSignWarning, setOpenSignWarning] = useState(false);
+    const handlePasswordModeChange = (useManualPassword: boolean) => {
+        setIsUsingPassword(useManualPassword);
+
+        if (!useManualPassword) {
+            setPassword("");
+            setIsStrong(false);
+            setErrorPassword(false);
+            setErrorWeakPassword(false);
+        }
+    };
 
     const [isSending, setIsSending] = useState(false);
     const [progress, setProgress] = useState(0);
     const { speed, updateProgress, reset: resetSpeed } = useSpeedMeter(selectedFile?.size ?? 0);
     const [link, setLink] = useState("");
     const [openDialog, setOpenDialog] = useState(false);
-
-    const [showPassword, setShowPassword] = useState(false);
-    const handleTogglePassword = () => {
-        setShowPassword(prev => !prev);
-    };
-
-    const handlePasswordModeChange = (_event: React.MouseEvent<HTMLElement>, nextValue: string | null) => {
-        const useManualPassword = nextValue === "manual";
-        setIsUsingPassword(useManualPassword);
-
-        if (!useManualPassword) {
-            setPassword("");
-            setIsStrong(false);
-            setShowPassword(false);
-            setErrorPassword(false);
-            setErrorWeakPassword(false);
-        }
-    };
 
     const fileInputRef = useRef<HTMLInputElement | null>(null);
     const formRef = useRef<HTMLFormElement | null>(null);
@@ -181,6 +157,8 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
         setIsStrong(false);
         setAcceptedTerms(false);
         setIsSigned(false);
+        setDownloads(maxDownloads);
+        setLifetime(maxLifetime);
     };
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -360,229 +338,27 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
                     }
                 />
 
-                <Box sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    width: "100%",
-                    textAlign: "left",
-                    gap: 1,
-                    p: { xs: 1.5, sm: 2 },
+                <PasswordChoice
+                    isUsingPassword={isUsingPassword}
+                    onModeChange={handlePasswordModeChange}
+                    password={password}
+                    onPasswordChange={setPassword}
+                    onStrengthChange={setIsStrong}
+                    errorPassword={errorPassword}
+                    errorWeakPassword={errorWeakPassword}
+                />
 
-                    borderRadius: 3,
-                    border: "1px solid",
-                    borderColor: "divider",
-                    backgroundColor: "background.paper",
-                }}>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-                        {t("transfer:passwordChoice")}
-                    </Typography>
-                    <ToggleButtonGroup
-                        exclusive
-                        fullWidth
-                        value={isUsingPassword ? "manual" : "auto"}
-                        onChange={handlePasswordModeChange}
-                        sx={{
-                            display: "grid",
-                            gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
-                            gap: 1,
-                            "& .MuiToggleButtonGroup-grouped": {
-                                border: 0,
-                                borderRadius: 2,
-                                textTransform: "none",
-                                px: { xs: 1, sm: 2 },
-                                py: { xs: 1, sm: 1.25 },
-                                width: "100%",
-                            },
-                        }}
-                    >
-                        <ToggleButton value="auto" aria-label={t("transfer:useGeneratedPassword")} sx={{ textAlign: "left", alignItems: "flex-start" }}>
-                            <Box sx={{ width: "100%" }}>
-                                <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                                    {t("transfer:auto")}
-                                </Typography>
-                                <Typography
-                                    variant="caption"
-                                    color="text.secondary"
-                                    sx={{ display: "block", lineHeight: 1.8 }}
-                                >
-                                    {t("transfer:autoDescription")}
-                                </Typography>
-                            </Box>
-                        </ToggleButton>
-
-                        <ToggleButton value="manual" aria-label={t("transfer:setPasswordManually")} sx={{ textAlign: "left", alignItems: "flex-start" }}>
-                            <Box sx={{ width: "100%" }}>
-                                <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                                    {t("transfer:manual")}
-                                </Typography>
-                                <Typography
-                                    variant="caption"
-                                    color="text.secondary"
-                                    sx={{ display: "block", lineHeight: 1.8 }}
-                                >
-                                    {t("transfer:manualDescription")}
-                                </Typography>
-                            </Box>
-                        </ToggleButton>
-                    </ToggleButtonGroup>
-
-                    <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1, px: 0.5 }}>
-                        <InfoOutlinedIcon sx={{ fontSize: 18, mt: "1px", color: "text.secondary" }} />
-                        <Typography variant="caption" sx={{ color: "text.secondary" }}>
-                            {t("transfer:passwordChoiceHint")}
-                        </Typography>
-                    </Box>
-
-                    <Collapse in={isUsingPassword} unmountOnExit>
-                        <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                            <TextField label={t("auth:password")} name="password" type={showPassword ? "text" : "password"} variant="outlined" fullWidth required
-                                onChange={(e) => setPassword(e.target.value)}
-                                error={errorWeakPassword}
-                                helperText={errorWeakPassword ? t("errors:errorWeakPassword") : ""}
-                                slotProps={{
-                                    input: {
-                                        endAdornment: (
-                                            <InputAdornment position="end">
-                                                <IconButton
-                                                    aria-label={showPassword ? t("auth:hidePassword") : t("auth:showPassword")}
-                                                    onClick={handleTogglePassword}
-                                                >
-                                                    {showPassword ? <VisibilityOff /> : <Visibility />}
-                                                </IconButton>
-                                            </InputAdornment>
-                                        ),
-                                    },
-                                }}
-                            />
-
-                            <PasswordStrength password={password} onStrengthChange={setIsStrong} />
-
-                            <TextField label={t("auth:confirmPassword")} name="confirmPassword" type="password" variant="outlined" fullWidth required
-                                error={errorPassword}
-                                helperText={errorPassword ? t("errors:errorPasswordMismatch") : ""}
-                            />
-                        </Box>
-                    </Collapse>
-                </Box>
-
-                <Accordion
-                    disableGutters
-                    elevation={0}
-                    sx={{
-                        width: "100%",
-                        border: "1px solid",
-                        borderColor: "divider",
-                        borderRadius: 2,
-                        "&:before": {
-                            display: "none",
-                        },
-                    }}
-                >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                        <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
-                            {t("transfer:settings")}
-                        </Typography>
-                    </AccordionSummary>
-
-                    <AccordionDetails
-                        sx={{
-                            display: "flex",
-                            flexDirection: "column",
-                            gap: 2,
-                        }}
-                    >
-                        <Box
-                            sx={{
-                                display: "grid",
-                                gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
-                                gap: 2,
-                            }}
-                        >
-                            <TextField
-                                label={t("transfer:maxDownloads")}
-                                name="maxDownloads"
-                                type="number"
-                                slotProps={{
-                                    htmlInput: { min: 1, max: maxDownloads },
-                                }}
-                                variant="outlined"
-                                fullWidth
-                                required
-                                defaultValue={maxDownloads}
-                                helperText={
-                                    maxDownloads
-                                        ? t("transfer:maxAllowed", { value: maxDownloads })
-                                        : undefined
-                                }
-                            />
-
-                            <TextField
-                                label={t("transfer:lifetime")}
-                                name="lifetime"
-                                type="number"
-                                slotProps={{
-                                    htmlInput: { min: 1, max: maxLifetime },
-                                }}
-                                variant="outlined"
-                                fullWidth
-                                required
-                                defaultValue={maxLifetime}
-                                helperText={
-                                    maxLifetime
-                                        ? t("transfer:maxDays", { value: maxLifetime })
-                                        : undefined
-                                }
-                            />
-                        </Box>
-
-                        {/* Sign transfer toggle */}
-                        <Box
-                            sx={{
-                                p: { xs: 1.5, sm: 2 },
-                                borderRadius: 2,
-                                border: "1px solid",
-                                borderColor: "divider",
-                                textAlign: "left",
-                            }}
-                        >
-                            <Tooltip
-                                title={canSign ? "" : t("transfer:signIn")}
-                                disableHoverListener={canSign}
-                            >
-                                <span style={{ display: "inline-flex" }}>
-                                    <FormControlLabel
-                                        sx={{ m: 0, alignItems: "flex-start", gap: 1 }}
-                                        control={
-                                            <Switch
-                                                checked={isSigned}
-                                                disabled={!canSign}
-                                                onChange={(e) => {
-                                                    if (e.target.checked) {
-                                                        setOpenSignWarning(true);
-                                                    } else {
-                                                        setIsSigned(false);
-                                                    }
-                                                }}
-                                            />
-                                        }
-                                        label={
-                                            <Box>
-                                                <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                                                    {t("transfer:sign")}
-                                                </Typography>
-                                                <Typography variant="caption" color="text.secondary">
-                                                    {canSign
-                                                        ? t("transfer:signDescription")
-                                                        : t("transfer:accountOnly")}
-                                                </Typography>
-                                            </Box>
-                                        }
-                                    />
-                                </span>
-                            </Tooltip>
-                        </Box>
-                    </AccordionDetails>
-                </Accordion>
+                <TransferSettings
+                    maxDownloads={downloads}
+                    onMaxDownloadsChange={setDownloads}
+                    lifetime={lifetime}
+                    onLifetimeChange={setLifetime}
+                    maxDownloadsLimit={maxDownloads}
+                    maxLifetimeLimit={maxLifetime}
+                    canSign={canSign}
+                    isSigned={isSigned}
+                    onSignedChange={setIsSigned}
+                />
 
                 {
                     type === "link" ? (
@@ -628,48 +404,6 @@ export default function FileTransferForm({ type, maxFileSize, maxDownloads, maxL
                 title={t("transfer:linkReady")}
                 {...parseTransferLink(link)}
             />
-
-            {/* Sign warning dialog */}
-            <Dialog
-                open={openSignWarning}
-                onClose={() => setOpenSignWarning(false)}
-                maxWidth="xs"
-                fullWidth
-            >
-                <DialogContent sx={{ pt: 4, px: 3.5, pb: 2 }}>
-                    <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2.5, textAlign: "center" }}>
-                        <Box sx={{
-                            width: 56, height: 56, borderRadius: "50%",
-                            display: "flex", alignItems: "center", justifyContent: "center",
-                            backgroundColor: "#fff4e5",
-                        }}>
-                            <WarningAmberRoundedIcon sx={{ fontSize: 28, color: "#ed6c02" }} />
-                        </Box>
-                        <Box>
-                            <Typography variant="h6" sx={{ fontWeight: 700 }}>
-                                {t("transfer:emailVisible")}
-                            </Typography>
-                            <Typography variant="body2" color="text.secondary">
-                                {t("transfer:signWarning")}
-                            </Typography>
-                        </Box>
-                    </Box>
-                </DialogContent>
-                <DialogActions sx={{ px: 3.5, pb: 3.5, pt: 1, gap: 1.5 }}>
-                    <Button fullWidth variant="outlined" onClick={() => setOpenSignWarning(false)}>
-                        {t("transfer:cancel")}
-                    </Button>
-                    <Button
-                        fullWidth
-                        variant="contained"
-                        color="warning"
-                        onClick={() => { setIsSigned(true); setOpenSignWarning(false); }}
-                        autoFocus
-                    >
-                        {t("transfer:continue")}
-                    </Button>
-                </DialogActions>
-            </Dialog>
         </>
     );
 }
