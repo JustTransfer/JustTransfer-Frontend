@@ -43,7 +43,7 @@ import { getOneLinkMessageMetadata, getOneLinkMessage } from "../handlers/crypto
 import { getSavedTransfers, addSavedTransfer } from "../handlers/crypto";
 import { deleteLinkMessageAPI } from "../handlers/api_link";
 import { deleteSavedTransferAPI } from "../handlers/api";
-import { formatSize, formatCreated, relativeExpire, expireColor, genericDownloadFile } from "../handlers/utils";
+import { formatSize, formatCreated, relativeExpire, expireColor, genericDownloadFile, isUuid } from "../handlers/utils";
 
 type Props = {
     msg: any;
@@ -126,7 +126,7 @@ function parseTransferInput(input: string, password: string) {
 
     const transferId = url.pathname.split("/").filter(Boolean).pop();
 
-    if (!transferId) {
+    if (!transferId || !isUuid(transferId)) {
         throw new Error(i18n.t("transfer:invalidLink"));
     }
 
