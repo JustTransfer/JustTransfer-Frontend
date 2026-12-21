@@ -109,7 +109,7 @@ export default function LoginPage() {
                         </Typography>
 
                         <Box component="form" sx={{ display: "flex", flexDirection: "column", gap: 3, mt: 3 }} onSubmit={handleSubmit}>
-                            <TextField label={t("login:emailLabel")} name="email" type="text" variant="outlined" fullWidth required />
+                            <TextField label={t("login:emailLabel")} name="email" type="email" variant="outlined" fullWidth required />
                             <TextField label={t("login:passwordLabel")} name="password" type={showPassword ? "text" : "password"} variant="outlined" fullWidth required
                                 slotProps={{
                                     input: {

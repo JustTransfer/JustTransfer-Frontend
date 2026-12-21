@@ -555,6 +555,7 @@ export default function SavedTransfer() {
                                 fullWidth
                                 label={t("transfer:transferLink")}
                                 placeholder="https://localhost/link-transfer/id#password"
+                                type="url"
                                 value={transferInput}
                                 onChange={(e) => setTransferInput(e.target.value)}
                                 margin="normal"
